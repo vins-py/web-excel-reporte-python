@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Reportes Excel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 700px;
+            margin: 80px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        p {
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .caja {
+            border: 2px dashed #999;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        button {
+            background: #1f4e78;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #163957;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #a00000;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .nota {
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Generador de Reportes Excel</h1>
+
+        <p>
+            Sube un archivo Excel o CSV con columnas:
+            <strong>fecha, producto, cantidad y precio</strong>.
+            El sistema limpiará los datos y generará un reporte automático.
+        </p>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="caja">
+                <input type="file" name="archivo" accept=".xlsx,.csv" required>
+                <br>
+                <button type="submit">Generar reporte</button>
+            </div>
+        </form>
+
+        <p class="nota">
+            El reporte descargado incluye resumen, datos limpios, filas con error,
+            ventas por producto y ventas por día.
+        </p>
+    </div>
+</body>
+</html>
